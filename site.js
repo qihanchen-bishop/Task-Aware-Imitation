@@ -23,8 +23,25 @@ document.querySelectorAll('.player').forEach(box=>{
     expand.onclick=()=>v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen();
     controls.append(expand);
   }
-  const state={v,stopped:false};
+  const state={v,visible:v===film,stopped:false};
   players.push(state);
+  if(v!==film){
+    // Wait for a clear view, then keep playing until the clip leaves entirely.
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting){
+          state.visible=false;
+          state.stopped=false;
+          v.pause();
+          if(v.currentTime>0)v.currentTime=0;
+        }else if(entry.intersectionRatio>=0.35 && !state.visible){
+          state.visible=true;
+          refresh();
+        }
+      }
+    },{threshold:[0,0.35]});
+    observer.observe(v);
+  }
   box.classList.add('ready');
   v.tabIndex=0;
   v.setAttribute('aria-keyshortcuts','Space Enter');
@@ -81,7 +98,7 @@ document.querySelectorAll('.player').forEach(box=>{
 });
 function refresh(){
   for(const s of players){
-    if(!document.hidden && (s.v===film)===dialog.open && !s.stopped)play(s.v);
+    if(s.visible && !document.hidden && (s.v===film)===dialog.open && !s.stopped)play(s.v);
     else s.v.pause();
   }
 }
