@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task-Aware Imitation Learning for Target Exposure and Manipulation under Deformable Occlusion</title>
+<meta name="description" content="A bimanual imitation policy that learns to track task progress and recover from missed grasps and pushes. See real-robot trials, the training animation, and results.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="#overview">Task-Aware Imitation</a>
+<button class="menu" aria-controls="sections" aria-expanded="false">Contents</button>
+<nav id="sections" aria-label="Sections">
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#method">Method</a>
+<a href="#recovery">Recovery</a>
+<a href="#results">Results</a>
+</nav>
+</header>
+<main class="wrap" id="overview">
+<section class="intro">
+<h1>Task-Aware Imitation Learning for Target Exposure <br>and Manipulation under Deformable Occlusion</h1>
+<p class="authors">Anonymous Authors</p>
+<div class="actions">
+<a class="pill dark" href="assets/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
+<a class="pill" href="assets/video.mp4" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z" fill="currentColor"/></svg>Watch video</a>
+</div>
+</section>
+<figure class="player" id="tasks">
+<div class="screen split">
+<video muted loop playsinline preload="none" poster="assets/tasks.jpg" src="assets/tasks.mp4" controls aria-label="Two arms uncover a target, grasp or push it into the goal, and replace the covering."></video>
+<div class="labels"><span>Phantom Task</span><span>Cloth Task</span></div>
+</div>
+<div class="controls">
+<button data-t="0">Expose</button><button data-t="2.1">Manipulate</button><button data-t="5.45">Restore</button>
+</div>
+<figcaption>One arm lifts the covering while the other moves the target into the goal. The robot must then restore the covering, even if a missed grasp or push forces it to try again.</figcaption>
+</figure>
+<section id="method">
+<div class="heading"><h2>Method</h2>
+<p>How does the robot know when to move on? We train it to predict task information alongside expert actions. The same representation that encodes target visibility, position, and distance to the goal guides the next motion.</p></div>
+<figure class="player">
+<div class="screen diagram"><video muted playsinline loop preload="none" controls poster="assets/method.jpg" src="assets/method.mp4" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
+<div class="controls">
+<button data-t="0">Overview</button><button data-t="4">Annotation</button><button data-t="15.5">Training</button><button data-t="24">Inference</button>
+</div>
+<figcaption>The policy learns from demonstration videos, semantic maps, and joint states. At deployment it updates its actions from live observations.</figcaption>
+</figure>
+</section>
+<section id="recovery">
+<div class="heading"><h2>Recovery</h2><p>Our policy retries a missed grasp, completes a partial push, or realigns the tool after a miss.</p></div>
+<div class="comparisons">
+<figure class="player example" id="grasp">
+<figcaption>Missed grasp</figcaption>
+<div class="clip">
+<div class="screen stacked">
+<video muted playsinline loop preload="none" controls poster="assets/grasp.jpg" src="assets/grasp.mp4" aria-label="Missed grasp. Diffusion Policy above and our policy below. Diffusion Policy carries an empty gripper to the dish. Our policy regrasps the object."></video>
+<div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
+<div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed grasp"></div>
+</div>
+</figure>
+<figure class="player example" id="boundary">
+<figcaption>At the goal boundary</figcaption>
+<div class="clip">
+<div class="screen stacked">
+<video muted playsinline loop preload="none" controls poster="assets/boundary.jpg" src="assets/boundary.mp4" aria-label="At the goal boundary. ACT above and our policy below. ACT restores the cloth too early. Our policy pushes the ball fully into the goal."></video>
+<div class="labels"><span>ACT</span><span>Ours</span></div></div>
+<div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in At the goal boundary"></div>
+</div>
+</figure>
+<figure class="player example" id="push">
+<figcaption>Missed push</figcaption>
+<div class="clip">
+<div class="screen stacked">
+<video muted playsinline loop preload="none" controls poster="assets/push.jpg" src="assets/push.mp4" aria-label="Missed push. Diffusion Policy above and our policy below. Diffusion Policy misses the cube repeatedly. In a separate trial, our policy realigns the tool with the paper ball."></video>
+<div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
+<div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed push"></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="results">
+<div class="heading"><h2>Results</h2><p>Our policy outperformed the stronger baseline by about 40 percentage points on each task.</p></div>
+<div id="trials">
+<div class="task-result">
+<figure class="player" id="phantom">
+<div class="clip">
+<div class="screen">
+<video muted playsinline loop preload="none" controls poster="assets/phantom.jpg" src="assets/phantom.mp4" aria-label="Phantom Task with four object and dish color combinations."></video>
+</div>
+<div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Phantom Task"></div>
+</div>
+</figure>
+<div class="scores">
+<table>
+<caption>Phantom Task</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Success rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">ACT</th><td>40.0%</td></tr>
+<tr><th scope="row">Diffusion Policy</th><td>55.0%</td></tr>
+<tr><th scope="row">Ours w/o task queries</th><td>40.0%</td></tr>
+<tr><th scope="row">Ours w/o semantic maps</th><td>55.0%</td></tr>
+<tr class="best"><th scope="row">Ours (19/20)</th><td>95.0%</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="task-result">
+<figure class="player" id="cloth">
+<div class="clip">
+<div class="screen">
+<video muted playsinline loop preload="none" controls poster="assets/cloth.jpg" src="assets/cloth.mp4" aria-label="Cloth Task with two views of the cube, paper ball, screw, and unseen crayon."></video>
+</div>
+<div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Cloth Task"></div>
+</div>
+</figure>
+<div class="scores">
+<table>
+<caption>Cloth Task</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Success rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">ACT</th><td>56.3%</td></tr>
+<tr><th scope="row">Diffusion Policy</th><td>52.1%</td></tr>
+<tr><th scope="row">Ours w/o task queries</th><td>62.5%</td></tr>
+<tr><th scope="row">Ours w/o semantic maps</th><td>75.0%</td></tr>
+<tr class="best"><th scope="row">Ours (92/96)</th><td>95.8%</td></tr>
+</tbody></table>
+<p class="note">Our policy succeeded in 23 of 24 trials with the crayon, an object absent from training.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf">Paper (PDF)</a><a href="assets/video.mp4" download>Download video</a></footer>
+<dialog aria-label="Project video"><form method="dialog"><button aria-label="Close video">×</button></form><video src="assets/video.mp4" preload="none" controls playsinline aria-label="Full research video"></video></dialog>
+</body></html>
