@@ -26,12 +26,12 @@
 <p class="authors">Anonymous Authors</p>
 <div class="actions">
 <a class="pill dark" href="assets/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
-<a class="pill" href="assets/video.mp4" id="watch">Full video</a>
+<a class="pill" href="assets/video.mp4?v=19" id="watch">Full video</a>
 </div>
 </section>
 <figure class="player" id="tasks">
 <div class="screen split">
-<video preload="metadata" muted loop playsinline poster="assets/tasks.jpg" src="assets/tasks.mp4" aria-label="Two arms uncover a target, grasp or push it into the goal, and replace the covering."></video>
+<video preload="metadata" muted loop playsinline poster="assets/tasks.jpg?v=19" src="assets/tasks.mp4?v=19" aria-label="Two arms uncover a target, grasp or push it into the goal, and replace the covering."></video>
 <div class="labels"><span>Phantom Task</span><span>Cloth Task</span></div>
 </div>
 <div class="controls">
@@ -43,7 +43,7 @@
 <div class="heading"><h2>Method</h2>
 <p>How does the robot know when to move on? We train it to predict task information alongside expert actions. The same representation that encodes target visibility, position, and distance to the goal guides the next motion.</p></div>
 <figure class="player">
-<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg" src="assets/method.mp4" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
+<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg" src="assets/method.mp4?v=19" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
 <div class="controls">
 <button data-t="0">Overview</button><button data-t="4">Annotation</button><button data-t="15.5">Training</button><button data-t="24">Inference</button>
 </div>
@@ -57,7 +57,7 @@
 <figcaption>Missed grasp</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/grasp.jpg" src="assets/grasp.mp4" aria-label="Missed grasp. Diffusion Policy above and our policy below. Diffusion Policy carries an empty gripper to the dish. Our policy regrasps the object."></video>
+<video preload="metadata" muted loop playsinline poster="assets/grasp.jpg?v=19" src="assets/grasp.mp4?v=19" aria-label="Missed grasp. Diffusion Policy above and our policy below. Diffusion Policy carries an empty gripper to the dish. Our policy regrasps the object."></video>
 <div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed grasp"></div>
 </div>
@@ -66,7 +66,7 @@
 <figcaption>At the goal boundary</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/boundary.jpg" src="assets/boundary.mp4" aria-label="At the goal boundary. ACT above and our policy below. ACT restores the cloth too early. Our policy pushes the ball fully into the goal."></video>
+<video preload="metadata" muted loop playsinline poster="assets/boundary.jpg?v=19" src="assets/boundary.mp4?v=19" aria-label="At the goal boundary. ACT above and our policy below. ACT restores the cloth too early. Our policy pushes the ball fully into the goal."></video>
 <div class="labels"><span>ACT</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in At the goal boundary"></div>
 </div>
@@ -75,7 +75,7 @@
 <figcaption>Missed push</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/push.jpg" src="assets/push.mp4" aria-label="Missed push. Diffusion Policy above and our policy below. Diffusion Policy misses the cube repeatedly. In a separate trial, our policy realigns the tool with the paper ball."></video>
+<video preload="metadata" muted loop playsinline poster="assets/push.jpg?v=19" src="assets/push.mp4?v=19" aria-label="Missed push. Diffusion Policy above and our policy below. Diffusion Policy misses the cube repeatedly. In a separate trial, our policy realigns the tool with the paper ball."></video>
 <div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed push"></div>
 </div>
@@ -89,7 +89,7 @@
 <figure class="player" id="phantom">
 <div class="clip">
 <div class="screen">
-<video preload="metadata" muted loop playsinline poster="assets/phantom.jpg" src="assets/phantom.mp4" aria-label="Phantom Task with four object and dish color combinations."></video>
+<video preload="metadata" muted loop playsinline poster="assets/phantom.jpg?v=19" src="assets/phantom.mp4?v=19" aria-label="Phantom Task with four object and dish color combinations."></video>
 </div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Phantom Task"></div>
 </div>
@@ -111,7 +111,7 @@
 <figure class="player" id="cloth">
 <div class="clip">
 <div class="screen">
-<video preload="metadata" muted loop playsinline poster="assets/cloth.jpg" src="assets/cloth.mp4" aria-label="Cloth Task with two views of the cube, paper ball, screw, and unseen crayon."></video>
+<video preload="metadata" muted loop playsinline poster="assets/cloth.jpg?v=19" src="assets/cloth.mp4?v=19" aria-label="Cloth Task with two views of the cube, paper ball, screw, and unseen crayon."></video>
 </div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Cloth Task"></div>
 </div>
@@ -133,9 +133,9 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf">Paper (PDF)</a><a href="assets/video.mp4" download>Download video</a></footer>
+<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf">Paper (PDF)</a><a href="assets/video.mp4?v=19" download>Download video</a></footer>
 <dialog aria-label="Project video"><form method="dialog"><button aria-label="Close video">×</button></form><div class="player clip">
-<video src="assets/video.mp4" preload="none" loop playsinline aria-label="Full research video"></video>
+<video src="assets/video.mp4?v=19" preload="none" loop playsinline aria-label="Full research video"></video>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in full video"><button id="sound">Mute</button></div>
 </div></dialog>
 </body></html>
