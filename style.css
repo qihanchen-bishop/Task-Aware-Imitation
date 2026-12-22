@@ -25,7 +25,8 @@ svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke
 .dark{color:white;background:var(--ink);border-color:var(--ink)}
 .dark:hover{background:#393e41;color:white}
 .screen{position:relative;border-radius:12px;overflow:hidden;background:#f6f7f8}
-video{display:block;width:100%}
+video{display:block;width:100%;cursor:pointer}
+video:focus-visible{outline-offset:-3px}
 .split video{aspect-ratio:1374/616}
 #tasks video{aspect-ratio:1820/734}
 .diagram video,dialog video{aspect-ratio:16/9}
@@ -79,8 +80,9 @@ footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding:32px 0 44px
 footer a:first-child{margin-right:auto}
 dialog{width:min(94vw,1280px);border:0;padding:0;color:white;background:transparent;overflow:visible}
 dialog::backdrop{background:rgba(9,12,14,.93)}
-dialog video{max-height:80dvh;background:black}
-dialog button{margin-left:auto;font-size:36px;height:44px;width:44px}
+dialog video{max-height:calc(100dvh - 100px);background:black}
+#sound{flex:0 0 auto;color:white;padding:0}
+dialog form button{margin-left:auto;font-size:36px;height:44px;width:44px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:1100px){
 .wrap{width:92%;margin-inline:auto}
@@ -115,7 +117,7 @@ footer.wrap{margin-top:40px}
 }
 @media(max-width:500px){
 h1{font-size:clamp(21px,6.05cqw,28px)}h1 br{display:none}
-#method .controls{display:grid;grid-template-columns:32px 1fr 1fr 32px}
-#method .icon{grid-row:1/3}#method .icon:last-child{grid-column:4}
+#method .controls{display:grid;grid-template-columns:1fr 1fr 32px}
+#method .icon{grid-row:1/3;grid-column:3}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
