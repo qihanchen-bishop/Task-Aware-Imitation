@@ -7,7 +7,7 @@
 <meta name="description" content="A bimanual imitation policy that learns to track task progress and recover from missed grasps and pushes. See real-robot trials, the training animation, and results.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27/%3E">
 <link rel="stylesheet" href="style.css?v=autoplay">
-<script defer src="site.js?v=scroll-play"></script>
+<script defer src="site.js?v=20"></script>
 </head>
 <body>
 <header>
@@ -25,8 +25,8 @@
 <h1>Task-Aware Imitation Learning for Target Exposure <br>and Manipulation under Deformable Occlusion</h1>
 <p class="authors">Anonymous Authors</p>
 <div class="actions">
-<a class="pill dark" href="assets/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
-<a class="pill" href="assets/video.mp4?v=19" id="watch">Full video</a>
+<a class="pill dark" href="assets/paper.pdf?v=20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
+<a class="pill" href="assets/video.mp4?v=20" id="watch">Full video</a>
 </div>
 </section>
 <figure class="player" id="tasks">
@@ -41,13 +41,13 @@
 </figure>
 <section id="method">
 <div class="heading"><h2>Method</h2>
-<p>How does the robot know when to move on? We train it to predict task information alongside expert actions. The same representation that encodes target visibility, position, and distance to the goal guides the next motion.</p></div>
+<p>How does the robot know when to move on? We train it to predict both expert actions and task descriptors, such as target visibility and distance to the goal, from a shared encoder memory.</p></div>
 <figure class="player">
-<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg" src="assets/method.mp4?v=19" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
+<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg?v=20" src="assets/method.mp4?v=20" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
 <div class="controls">
 <button data-t="0">Overview</button><button data-t="4">Annotation</button><button data-t="15.5">Training</button><button data-t="24">Inference</button>
 </div>
-<figcaption>The policy learns from demonstration videos, semantic maps, and joint states. At deployment it updates its actions from live observations.</figcaption>
+<figcaption>Offline annotation produces masks and quality scores for policy training. It also trains a lightweight segmenter for each camera.</figcaption>
 </figure>
 </section>
 <section id="recovery">
@@ -133,9 +133,9 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf">Paper (PDF)</a><a href="assets/video.mp4?v=19" download>Download video</a></footer>
+<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf?v=20">Paper (PDF)</a><a href="assets/video.mp4?v=20" download>Download video</a></footer>
 <dialog aria-label="Project video"><form method="dialog"><button aria-label="Close video">×</button></form><div class="player clip">
-<video src="assets/video.mp4?v=19" preload="none" loop playsinline aria-label="Full research video"></video>
+<video src="assets/video.mp4?v=20" preload="none" loop playsinline aria-label="Full research video"></video>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in full video"><button id="sound">Mute</button></div>
 </div></dialog>
 </body></html>

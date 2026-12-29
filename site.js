@@ -3,10 +3,10 @@ const film = dialog.querySelector('video');
 const players = [];
 const copy = {
   method: [
-    'The policy learns from demonstration videos, semantic maps, and joint states. At deployment it updates its actions from live observations.',
-    'We prompt SAM 2 on four keyframes per seed video and review the masks before propagation. Video-level quality checks guide iterative training of a lightweight segmenter for each camera.',
-    'Learnable task queries attend to image, semantic, and joint tokens. View-specific heads predict descriptors derived from masks. Less reliable masks contribute less to the descriptor loss.',
-    'Each camera supplies a live image to its trained segmenter. The decoder uses the encoded observations and task queries to plan an action chunk. After executing a prefix, the robot replans without needing descriptor predictions.'
+    'Offline annotation produces masks and quality scores for policy training. It also trains a lightweight segmenter for each camera.',
+    'We prompt SAM 2 on four keyframes per seed video and review the masks before propagation. Video-level checks select masks for retraining and score their reliability.',
+    'Self-attention connects task queries with RGB, semantic, and joint tokens. Each query predicts a descriptor for every view. Mask quality determines how much each prediction contributes to the loss.',
+    'Frozen segmenters process live images. The decoder reads the encoder memory directly, without running the descriptor heads. After executing part of the action chunk, the robot observes the scene again and replans.'
   ]
 };
 function play(v){v.play().catch(()=>{});}
