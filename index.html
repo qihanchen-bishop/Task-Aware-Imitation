@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Task-Aware Imitation Learning for Target Exposure and Manipulation under Deformable Occlusion</title>
-<meta name="description" content="A bimanual imitation policy that learns to track task progress and recover from missed grasps and pushes. See real-robot trials, the training animation, and results.">
+<title>Retract, Retrieve, Restore: Task-Aware Bimanual Imitation Learning under Deformable Occlusion</title>
+<meta name="author" content="Qihan Chen, Fangyuan Wang, Yun-Hui Liu, and David Navarro-Alarcon">
+<meta name="description" content="Two robot arms retract a covering, retrieve a hidden target and restore the covering. See how a task-aware policy recovers from missed grasps and pushes.">
+<meta property="og:title" content="Retract, Retrieve, Restore: Task-Aware Bimanual Imitation Learning under Deformable Occlusion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qihanchen-bishop.github.io/Task-Aware-Imitation/">
+<meta property="og:image" content="https://qihanchen-bishop.github.io/Task-Aware-Imitation/assets/task-sequences.jpg?v=a7c51e92">
+<meta property="og:image:alt" content="Retract, Retrieve, Restore in the Phantom Task and Cloth Task, with examples of recovery after a missed grasp or incomplete push.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27/%3E">
-<link rel="stylesheet" href="style.css?v=autoplay">
-<script defer src="site.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=b283863a">
+<script defer src="site.js?v=5daa10b3"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="#overview">Task-Aware Imitation</a>
+<a class="brand" href="#overview">Retract, Retrieve, Restore</a>
 <button class="menu" aria-controls="sections" aria-expanded="false">Contents</button>
 <nav id="sections" aria-label="Sections">
 <a href="#overview" aria-current="location">Overview</a>
@@ -22,28 +28,38 @@
 </header>
 <main class="wrap" id="overview">
 <section class="intro">
-<h1>Task-Aware Imitation Learning for Target Exposure <br>and Manipulation under Deformable Occlusion</h1>
-<p class="authors">Anonymous Authors</p>
+<h1>Retract, Retrieve, Restore: Task-Aware Bimanual <br>Imitation Learning under Deformable Occlusion</h1>
+<p class="authors">
+<span>Qihan Chen<sup>1</sup></span>
+<span>Fangyuan Wang<sup>1</sup></span>
+<span>Yun-Hui Liu<sup>2</sup></span>
+<span>David Navarro-Alarcon<sup>1,*</sup></span>
+</p>
+<p class="affiliations">
+<span><sup>1</sup>The Hong Kong Polytechnic University</span>
+<span><sup>2</sup>The Chinese University of Hong Kong</span>
+</p>
+<p class="contact">* Corresponding author &nbsp;<a href="mailto:dnavar@polyu.edu.hk">dnavar@polyu.edu.hk</a></p>
 <div class="actions">
-<a class="pill dark" href="assets/paper.pdf?v=88bdc213" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
-<a class="pill" href="assets/video.mp4?v=21" id="watch">Full video</a>
+<a class="pill dark" href="assets/paper.pdf?v=690b3362" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5zm0 0v6h5M9 12h6m-6 4h6"/></svg>Paper (PDF)</a>
+<a class="pill" href="assets/video.mp4?v=68fa085e" id="watch">Full video</a>
 </div>
 </section>
 <figure class="player" id="tasks">
 <div class="screen split">
-<video preload="metadata" muted loop playsinline poster="assets/tasks.jpg?v=21" src="assets/tasks.mp4?v=21" aria-label="Two arms uncover a target, grasp or push it into the goal, and replace the covering."></video>
+<video preload="metadata" muted loop playsinline poster="assets/tasks.jpg?v=58eae0e1" src="assets/tasks.mp4?v=04e74b9a" aria-label="Two arms uncover a target, grasp or push it into the goal, and replace the covering."></video>
 <div class="labels"><span>Phantom Task</span><span>Cloth Task</span></div>
 </div>
 <div class="controls">
-<button data-t="0">Expose</button><button data-t="2.1">Manipulate</button><button data-t="5.45">Restore</button>
+<button data-t="0">Retract</button><button data-t="2.1">Retrieve</button><button data-t="5.45">Restore</button>
 </div>
-<figcaption>One arm lifts the covering while the other moves the target into the goal. The robot must then restore the covering, even if a missed grasp or push forces it to try again.</figcaption>
+<figcaption>One arm retracts the covering. The other retrieves the target by placing it in a dish or pushing it into the goal region. Once the target is fully inside, the first arm restores the covering. <a class="sequence-link" href="assets/task-sequences.jpg?v=a7c51e92" target="_blank" rel="noopener">View Fig. 1</a></figcaption>
 </figure>
 <section id="method">
 <div class="heading"><h2>Method</h2>
 <p>How does the robot know when to move on? We train it to predict both expert actions and task descriptors, such as target visibility and distance to the goal, from a shared encoder memory.</p></div>
 <figure class="player">
-<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg?v=21" src="assets/method.mp4?v=21" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
+<div class="screen diagram"><video preload="metadata" muted loop playsinline poster="assets/method.jpg?v=6e826a8f" src="assets/method.mp4?v=de1d7fb0" aria-label="Animated framework from demonstration annotation through online inference"></video></div>
 <div class="controls">
 <button data-t="0">Overview</button><button data-t="2.5">Annotation</button><button data-t="14">Training</button><button data-t="22.5">Inference</button>
 </div>
@@ -57,7 +73,7 @@
 <figcaption>Missed grasp</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/grasp.jpg?v=21" src="assets/grasp.mp4?v=21" aria-label="Missed grasp. Diffusion Policy above and our policy below. Diffusion Policy carries an empty gripper to the dish. Our policy regrasps the object."></video>
+<video preload="metadata" muted loop playsinline poster="assets/grasp.jpg?v=f9480e13" src="assets/grasp.mp4?v=e31ffc62" aria-label="Missed grasp. Diffusion Policy above and our policy below. Diffusion Policy carries an empty gripper to the dish. Our policy regrasps the object."></video>
 <div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed grasp"></div>
 </div>
@@ -66,7 +82,7 @@
 <figcaption>At the goal boundary</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/boundary.jpg?v=21" src="assets/boundary.mp4?v=21" aria-label="At the goal boundary. ACT above and our policy below. ACT restores the cloth too early. Our policy pushes the ball fully into the goal."></video>
+<video preload="metadata" muted loop playsinline poster="assets/boundary.jpg?v=9dda2eb8" src="assets/boundary.mp4?v=667bf4fe" aria-label="At the goal boundary. ACT above and our policy below. ACT restores the cloth too early. Our policy pushes the ball fully into the goal."></video>
 <div class="labels"><span>ACT</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in At the goal boundary"></div>
 </div>
@@ -75,7 +91,7 @@
 <figcaption>Missed push</figcaption>
 <div class="clip">
 <div class="screen stacked">
-<video preload="metadata" muted loop playsinline poster="assets/push.jpg?v=21" src="assets/push.mp4?v=21" aria-label="Missed push. Diffusion Policy above and our policy below. Diffusion Policy misses the cube repeatedly. In a separate trial, our policy realigns the tool with the paper ball."></video>
+<video preload="metadata" muted loop playsinline poster="assets/push.jpg?v=624b108b" src="assets/push.mp4?v=6a792121" aria-label="Missed push. Diffusion Policy above and our policy below. Diffusion Policy misses the cube repeatedly. In a separate trial, our policy realigns the tool with the paper ball."></video>
 <div class="labels"><span>Diffusion Policy</span><span>Ours</span></div></div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Missed push"></div>
 </div>
@@ -83,13 +99,13 @@
 </div>
 </section>
 <section id="results">
-<div class="heading"><h2>Results</h2><p>Our policy outperformed the stronger baseline by about 40 percentage points on each task.</p></div>
+<div class="heading"><h2>Results</h2><p>Our policy completed 19 of 20 trials in the Phantom Task and 92 of 96 in the Cloth Task.</p></div>
 <div id="trials">
 <div class="task-result">
 <figure class="player" id="phantom">
 <div class="clip">
 <div class="screen">
-<video preload="metadata" muted loop playsinline poster="assets/phantom.jpg?v=21" src="assets/phantom.mp4?v=21" aria-label="Phantom Task with four object and dish color combinations."></video>
+<video preload="metadata" muted loop playsinline poster="assets/phantom.jpg?v=bacbe80b" src="assets/phantom.mp4?v=cdf2d98d" aria-label="Phantom Task with four object and dish color combinations."></video>
 </div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Phantom Task"></div>
 </div>
@@ -111,7 +127,7 @@
 <figure class="player" id="cloth">
 <div class="clip">
 <div class="screen">
-<video preload="metadata" muted loop playsinline poster="assets/cloth.jpg?v=21" src="assets/cloth.mp4?v=21" aria-label="Cloth Task with two views of the cube, paper ball, screw, and unseen crayon."></video>
+<video preload="metadata" muted loop playsinline poster="assets/cloth.jpg?v=4292ee16" src="assets/cloth.mp4?v=0bb1f46e" aria-label="Cloth Task with two views of the cube, paper ball, screw, and unseen crayon."></video>
 </div>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in Cloth Task"></div>
 </div>
@@ -133,9 +149,9 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf?v=88bdc213">Paper (PDF)</a><a href="assets/video.mp4?v=21" download>Download video</a></footer>
+<footer class="wrap"><a href="#overview">Back to top</a><a href="assets/paper.pdf?v=690b3362">Paper (PDF)</a><a href="assets/video.mp4?v=68fa085e" download>Download video</a></footer>
 <dialog aria-label="Project video"><form method="dialog"><button aria-label="Close video">×</button></form><div class="player clip">
-<video src="assets/video.mp4?v=21" preload="none" loop playsinline aria-label="Full research video"></video>
+<video src="assets/video.mp4?v=68fa085e" preload="none" loop playsinline aria-label="Full research video"></video>
 <div class="controls"><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in full video"><button id="sound">Mute</button></div>
 </div></dialog>
 </body></html>
