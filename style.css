@@ -21,8 +21,6 @@ h1{font-size:4.04cqw;line-height:1.09;text-wrap:balance}
 .authors{margin:16px auto 4px;font-size:18px}
 .intro sup{font-size:.65em;margin:0 2px;line-height:0}
 .affiliations{font-size:14px;color:var(--muted);margin-bottom:16px}
-.sequence-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bcc1c6}
-.sequence-link{white-space:nowrap}
 .actions{justify-content:center;gap:12px}
 .pill{gap:10px;border:1px solid #bfc3c5;padding:10px 21px;font-size:15px;border-radius:30px;font-weight:600}
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
